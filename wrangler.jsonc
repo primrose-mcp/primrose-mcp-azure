@@ -1,0 +1,53 @@
+{
+  // ==========================================================================
+  // Azure MCP Server - Wrangler Configuration
+  // ==========================================================================
+  //
+  // MULTI-TENANT ARCHITECTURE:
+  // This server supports multiple tenants. Credentials are passed via request
+  // headers, NOT stored in wrangler secrets. This allows a single deployment
+  // to serve multiple customers.
+  //
+  // Request Headers for Authentication:
+  // - X-Azure-Access-Token: OAuth bearer token from Azure AD
+  // - X-Azure-Subscription-Id: Azure subscription ID (optional default)
+  // ==========================================================================
+
+  "name": "primrose-mcp-azure",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // ==========================================================================
+  // Environment Variables (server-wide configuration, not per-tenant)
+  // ==========================================================================
+  "vars": {
+    "CHARACTER_LIMIT": "50000",
+    "DEFAULT_PAGE_SIZE": "20",
+    "MAX_PAGE_SIZE": "100"
+  },
+
+  // ==========================================================================
+  // Multi-Tenant Authentication (via Request Headers)
+  // ==========================================================================
+  //
+  // Tenant credentials are passed via HTTP headers on each request:
+  //
+  // Required:
+  //   X-Azure-Access-Token: OAuth 2.0 bearer token from Azure AD
+  //
+  // Optional:
+  //   X-Azure-Subscription-Id: Default subscription ID for operations
+
+  // ==========================================================================
+  // Development
+  // ==========================================================================
+  "dev": {
+    "port": 8787,
+    "local_protocol": "http"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}

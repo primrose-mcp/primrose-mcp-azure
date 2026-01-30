@@ -1,0 +1,12 @@
+export { registerAksTools } from './aks.js';
+export { registerContainerInstanceTools } from './container-instances.js';
+export { registerCosmosDBTools } from './cosmos-db.js';
+export { registerDnsTools } from './dns.js';
+export { registerFunctionTools } from './functions.js';
+export { registerKeyVaultTools } from './key-vault.js';
+export { registerResourceGroupTools } from './resource-groups.js';
+export { registerSqlTools } from './sql.js';
+export { registerStorageAccountTools } from './storage-accounts.js';
+export { registerSubscriptionTools } from './subscriptions.js';
+export { registerVirtualMachineTools } from './virtual-machines.js';
+export { registerWebAppTools } from './web-apps.js';
